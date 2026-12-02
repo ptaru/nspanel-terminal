@@ -42,3 +42,5 @@ test:
 	./build/check-repeat-scan
 	$(CXX) -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined tests/check_scheduling.cpp -o build/check-scheduling
 	./build/check-scheduling
+	$(CXX) -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined tests/check_idle_timeout.cpp -o build/check-idle-timeout
+	./build/check-idle-timeout

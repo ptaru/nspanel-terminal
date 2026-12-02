@@ -156,6 +156,7 @@ A `PROGRESS` report's sequence can describe a partially received record; it is n
 - After a fault, no pixels are written until a valid `SYNC`; the sender must redraw the entire affected rectangle.
 - USART/DMA errors, a credit/ring violation or 3,000 ms without input stop the session and restore the stock runtime. A fresh entry is required.
 - A CRC or credit error in a reverse report makes the host stop sending and recover through the display watchdog or an explicit exit.
+- The host stops a session that sends no report for 1,000 ms while it waits for a record event. While idle, pings earn a report only through the byte count, so the host stops only when more than 256 bytes have been unacknowledged for over 1,000 ms; how often it manages to ping does not matter.
 - The display watchdog returns to the blank page after about 3 seconds of host silence. It covers host silence, not a hung display or a failed ESP32 image.
 
 ## Compatibility
