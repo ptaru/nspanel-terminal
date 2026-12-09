@@ -11,7 +11,7 @@ I personally only own an EU NSPanel so the US firmware is untested (but should w
 
 ## Install
 
-1 Choose the [EU](examples/panel.yaml) or [US](examples/panel-us.yaml) ESPHome example. Copy `examples/secrets.yaml.example` to `examples/secrets.yaml` and set your credentials.
+1. Choose the [EU](examples/panel.yaml) or [US](examples/panel-us.yaml) ESPHome example. Copy `examples/secrets.yaml.example` to `examples/secrets.yaml` and set your credentials.
 2. Serve the matching TFT over HTTP with content length and byte-range support, set `tft_url`.
 3. Flash the ESP32 configuration, then call its `upload_tft` API action. Keep power stable until the transfer finishes, then check rendering and touch.
 
